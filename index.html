@@ -86,7 +86,7 @@
                 
                 <!-- 기획 카드: 첫 화면 한 줄 -->
                 <p class="font-serif text-xl sm:text-2xl md:text-3xl text-gold font-semibold mb-6 tracking-wide">
-                    “예쁜만큼 비싸게 팝니다”
+                    “예쁜 꽃을 가장 기분 좋은 가격으로 전합니다”
                 </p>
 
                 <p class="max-w-xl mx-auto text-stone-400 text-sm sm:text-base leading-relaxed mb-10 font-light">
@@ -130,14 +130,81 @@
 
                             <div class="flex items-baseline justify-between mb-2">
                                 <h3 class="font-serif text-2xl font-bold text-white">데이지</h3>
-                                <span class="font-serif text-lg font-bold text-gold">50,000원</span>
+                                <span class="font-serif text-lg font-bold text-gold">15,000원</span>
                             </div>
                             <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                                맑고 순수한 첫인상을 전하는 데이지입니다. 일상 속 작은 기분 전환이나 가벼운 선물로 부담 없이 즐기기 좋습니다.
+                            </p>
+                        </div>
                         <div class="flex gap-2">
-                            <button onclick="addToCart('데이지', 50000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                            <button onclick="addToCart('데이지', 15000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
                                 담기
                             </button>
-                            <button onclick="selectFlower('데이지 (50,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                            <button onclick="selectFlower('데이지 (15,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                                문의하기
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 메뉴 2: 수국 (25000원) -->
+                    <article class="group bg-cardDark rounded-3xl p-6 sm:p-7 border border-gold/40 hover:border-gold shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                        <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-bold tracking-wider">
+                            BEST
+                        </span>
+                        <div>
+                            <!-- 꽃 사진 -->
+                            <div class="w-full h-48 rounded-2xl bg-obsidian mb-6 overflow-hidden relative border border-white/5">
+                                <img src="https://media.istockphoto.com/id/958575724/ko/%EC%82%AC%EC%A7%84/%EC%88%98%EA%B5%AD.jpg?s=612x612&w=0&k=20&c=S2FqTScTyawCCctlTZpM6GKnHmtjgdpvBTZ2JjtpGlo="
+                                     alt="수국"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/141417/D4AF37?text=Hydrangea';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-white">수국</h3>
+                                <span class="font-serif text-lg font-bold text-gold">25,000원</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                                풍성한 꽃잎과 우아한 색감이 매력적인 수국입니다. 기념일이나 소중한 날의 마음을 합리적인 가격에 품격 있게 전해보세요.
+                            </p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('수국', 25000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                                담기
+                            </button>
+                            <button onclick="selectFlower('수국 (25,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                                문의하기
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 메뉴 3: 은방울꽃 (38000원) -->
+                    <article class="group bg-cardDark rounded-3xl p-6 sm:p-7 border border-gold/20 hover:border-gold/60 shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                        <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-obsidian border border-gold text-gold text-xs font-semibold tracking-wider">
+                            RARE
+                        </span>
+                        <div>
+                            <!-- 꽃 사진 -->
+                            <div class="w-full h-48 rounded-2xl bg-obsidian mb-6 overflow-hidden relative border border-white/5">
+                                <img src="https://blog.kakaocdn.net/dn/clwBWe/btqI4ehkXGT/jzOPj9yDc2XkhBPf8OP4hK/img.jpg"
+                                     alt="은방울꽃"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/141417/D4AF37?text=Lily+of+the+Valley';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-white">은방울꽃</h3>
+                                <span class="font-serif text-lg font-bold text-gold">38,000원</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                                맑은 종소리를 닮은 섬세한 자태와 은은한 향기를 지닌 은방울꽃입니다. 특별한 날을 위한 귀한 선물을 부담 없는 가격으로 준비했습니다.
+                            </p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('은방울꽃', 38000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                                담기
+                            </button>
+                            <button onclick="selectFlower('은방울꽃 (38,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
                                 문의하기
                             </button>
                         </div>
@@ -302,7 +369,7 @@
                                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                             </div>
                             <p class="text-stone-300 text-sm leading-relaxed mb-6 font-light">
-                                “가격을 보고 처음엔 망설였지만, 은방울꽃 실물을 마주한 순간 모든 의문이 사라졌습니다. 여태 본 어떤 꽃집보다 압도적인 컨디션과 우아한 포장이었어요.”
+                                “은방울꽃이 이 가격이라니 믿기지 않을 정도로 훌륭해요. 여태 본 어떤 꽃집보다 압도적인 컨디션과 우아한 포장이었습니다.”
                             </p>
                         </div>
                         <div class="border-t border-white/10 pt-4 flex items-center justify-between">
@@ -386,9 +453,9 @@
                         <select id="flower-select"
                             class="w-full px-4 py-3 rounded-2xl bg-obsidian border border-stone-700 text-white text-sm focus:outline-none focus:border-gold transition-colors">
                             <option value="선택 안 함 (단순 구경 및 상담)">단순 구경 및 일반 상담</option>
-                            <option value="데이지 (50,000원)">데이지 (50,000원)</option>
-                            <option value="수국 (72,000원)">수국 (72,000원)</option>
-                            <option value="은방울꽃 (260,000원)">은방울꽃 (260,000원)</option>
+                            <option value="데이지 (15,000원)">데이지 (15,000원)</option>
+                            <option value="수국 (25,000원)">수국 (25,000원)</option>
+                            <option value="은방울꽃 (38,000원)">은방울꽃 (38,000원)</option>
                         </select>
                     </div>
 
@@ -418,7 +485,7 @@
     <footer class="bg-charcoal border-t border-gold/20 text-stone-400 pt-12 pb-32 px-5 text-center">
         <div class="max-w-4xl mx-auto space-y-3">
             <p class="font-serif text-xl text-gold font-bold tracking-wider">예쁜 꽃집</p>
-            <p class="text-sm text-stone-300 font-serif">“예쁜만큼 비싸게 팝니다”</p>
+            <p class="text-sm text-stone-300 font-serif">“예쁜 꽃을 가장 기분 좋은 가격으로 전합니다”</p>
             <p class="text-xs text-stone-500 pt-4">
                 © 2026 예쁜 꽃집. All rights reserved.
             </p>
