@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>예쁜 꽃집 — 예쁜만큼 비싸게 팝니다</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif KR (우아한 명조) & Pretendard/Inter (깔끔한 본문) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0C',
+                        charcoal: '#141417',
+                        cardDark: '#1B1B20',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        goldDark: '#AA8220',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-stone-200 font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- 상단 내비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+            <!-- 가게 이름 로고 -->
+            <a href="#home" class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold flex items-center gap-2.5">
+                <span class="inline-block w-2 h-2 rotate-45 bg-gold"></span>
+                예쁜 꽃집
+            </a>
+
+            <!-- 데스크톱 메뉴 -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-300">
+                <a href="#menu" class="hover:text-gold transition-colors">꽃 메뉴</a>
+                <a href="#location" class="hover:text-gold transition-colors">오시는 길</a>
+                <a href="#reviews" class="hover:text-gold transition-colors">고객 리뷰</a>
+                <a href="#contact" class="px-5 py-2 rounded-full bg-gold text-obsidian font-semibold hover:bg-goldLight transition-colors">예약 및 문의</a>
+            </nav>
+
+            <!-- 모바일 메뉴 토글 버튼 -->
+            <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2 rounded-xl text-gold hover:bg-charcoal transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-gold/20 px-5 pt-2 pb-5 space-y-2 shadow-2xl">
+            <a href="#menu" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-stone-200 hover:bg-cardDark hover:text-gold">꽃 메뉴</a>
+            <a href="#location" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-stone-200 hover:bg-cardDark hover:text-gold">오시는 길</a>
+            <a href="#reviews" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-stone-200 hover:bg-cardDark hover:text-gold">고객 리뷰</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-semibold text-obsidian bg-gold">예약 및 문의</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 첫 화면 (Hero Section) -->
+        <section id="home" class="pt-32 pb-24 sm:pt-40 sm:pb-32 px-5 relative overflow-hidden bg-gradient-to-b from-charcoal via-obsidian to-obsidian">
+            <!-- 배경 은은한 골드 글로우 장식 -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-goldDark/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-gold/10 border border-gold/40 text-gold text-xs sm:text-sm font-medium tracking-widest uppercase">
+                    예쁜 꽃이 보고 싶은 당신을 위한 하이엔드 부티크
+                </span>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
+                    예쁜 꽃집
+                </h1>
+                
+                <!-- 기획 카드: 첫 화면 한 줄 -->
+                <p class="font-serif text-xl sm:text-2xl md:text-3xl text-gold font-semibold mb-6 tracking-wide">
+                    “예쁜만큼 비싸게 팝니다”
+                </p>
+
+                <p class="max-w-xl mx-auto text-stone-400 text-sm sm:text-base leading-relaxed mb-10 font-light">
+                    타협 없는 기준과 까다로운 안목으로 가장 완벽하게 피어난 순간의 꽃만을 엄선합니다. 
+                    오직 가장 아름다운 꽃을 마주하고 싶은 분들을 기다립니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-gold/10 hover:bg-goldLight transition-all">
+                        컬렉션 감상하기
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent text-gold border border-gold/50 font-medium text-sm sm:text-base hover:bg-gold/10 transition-all">
+                        프라이빗 예약 문의
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. 메뉴 섹션 (Menu Section) -->
+        <section id="menu" class="py-20 px-5 bg-charcoal border-y border-gold/20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2">SIGNATURE COLLECTION</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">오늘의 예쁜 꽃 메뉴</h2>
+                    <p class="text-stone-400 text-sm sm:text-base font-light">가장 완벽한 형태와 빛깔을 지닌 세 가지 시그니처 컬렉션입니다.</p>
+                </div>
+
+                <!-- 3가지 꽃 카드 그리드 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    
+                    <!-- 메뉴 1: 데이지 (50000원) -->
+                    <article class="group bg-cardDark rounded-3xl p-6 sm:p-7 border border-gold/20 hover:border-gold/60 shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- 꽃 사진 -->
+                            <div class="w-full h-48 rounded-2xl bg-obsidian mb-6 overflow-hidden relative border border-white/5">
+                                <img src="https://th.bing.com/th/id/OIP.un0-UFwlsMmUDVJpaQDm1QHaFj?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                                     alt="데이지"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/141417/D4AF37?text=Daisy';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-white">데이지</h3>
+                                <span class="font-serif text-lg font-bold text-gold">50,000원</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('데이지', 50000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                                담기
+                            </button>
+                            <button onclick="selectFlower('데이지 (50,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                                문의하기
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 메뉴 2: 수국 (72000원) -->
+                    <article class="group bg-cardDark rounded-3xl p-6 sm:p-7 border border-gold/40 hover:border-gold shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                        <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-bold tracking-wider">
+                            BEST
+                        </span>
+                        <div>
+                            <!-- 꽃 사진 -->
+                            <div class="w-full h-48 rounded-2xl bg-obsidian mb-6 overflow-hidden relative border border-white/5">
+                                <img src="https://media.istockphoto.com/id/958575724/ko/%EC%82%AC%EC%A7%84/%EC%88%98%EA%B5%AD.jpg?s=612x612&w=0&k=20&c=S2FqTScTyawCCctlTZpM6GKnHmtjgdpvBTZ2JjtpGlo="
+                                     alt="수국"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/141417/D4AF37?text=Hydrangea';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-white">수국</h3>
+                                <span class="font-serif text-lg font-bold text-gold">72,000원</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('수국', 72000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                                담기
+                            </button>
+                            <button onclick="selectFlower('수국 (72,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                                문의하기
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 메뉴 3: 은방울꽃 (260000원) -->
+                    <article class="group bg-cardDark rounded-3xl p-6 sm:p-7 border border-gold/20 hover:border-gold/60 shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                        <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-obsidian border border-gold text-gold text-xs font-semibold tracking-wider">
+                            RARE
+                        </span>
+                        <div>
+                            <!-- 꽃 사진 -->
+                            <div class="w-full h-48 rounded-2xl bg-obsidian mb-6 overflow-hidden relative border border-white/5">
+                                <img src="https://blog.kakaocdn.net/dn/clwBWe/btqI4ehkXGT/jzOPj9yDc2XkhBPf8OP4hK/img.jpg"
+                                     alt="은방울꽃"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/141417/D4AF37?text=Lily+of+the+Valley';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-white">은방울꽃</h3>
+                                <span class="font-serif text-lg font-bold text-gold">260,000원</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('은방울꽃', 260000)" class="flex-1 py-3 rounded-2xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight transition-colors">
+                                담기
+                            </button>
+                            <button onclick="selectFlower('은방울꽃 (260,000원)')" class="flex-1 py-3 rounded-2xl bg-transparent border border-gold/40 text-gold text-sm font-medium hover:bg-gold/10 transition-colors">
+                                문의하기
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 오시는 길 섹션 (Location Section) -->
+        <section id="location" class="py-20 px-5 bg-obsidian">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2">LOCATION & HOURS</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">오시는 길</h2>
+                    <p class="text-stone-400 text-sm sm:text-base font-light">예쁜 꽃을 직접 눈으로 감상하고 싶다면 언제든 들러주세요.</p>
+                </div>
+
+                <div class="bg-cardDark rounded-3xl p-6 sm:p-10 border border-gold/20 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- 구글 지도 임베드 (모바일 화면 너비 맞춤) -->
+                    <div class="lg:col-span-7 w-full h-64 sm:h-80 rounded-2xl bg-obsidian border border-gold/30 relative overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e91c8949b929%3A0x722c78b02531e2f8!2z67aA7IKw67O06rG06rOg65Ox7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1797209402230!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full"></iframe>
+                    </div>
+
+                    <!-- 상세 주소 및 영업 안내 -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <h3 class="text-xs font-semibold uppercase tracking-widest text-gold mb-1.5">주소</h3>
+                            <p class="text-base sm:text-lg font-medium text-white">서울특별시 꽃길구 화원로 123, 1층 예쁜 꽃집</p>
+                            <p class="text-sm text-stone-400 mt-1">꽃길역 3번 출구에서 도보 3분 거리</p>
+                            <button onclick="copyAddress()" class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-obsidian border border-gold/40 text-xs font-medium text-gold hover:bg-gold hover:text-obsidian transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                주소 복사하기
+                            </button>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5">
+                            <h3 class="text-xs font-semibold uppercase tracking-widest text-gold mb-1.5">운영 시간</h3>
+                            <p class="text-sm sm:text-base text-stone-200">화요일 – 일요일 : 11:00 ~ 20:00</p>
+                            <p class="text-sm text-stone-400 mt-0.5">매주 월요일 정기 휴무 (꽃 시장 사입일)</p>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5">
+                            <h3 class="text-xs font-semibold uppercase tracking-widest text-gold mb-1.5">방문 안내</h3>
+                            <p class="text-sm text-stone-400 leading-relaxed font-light">
+                                꽃을 사지 않으셔도 괜찮습니다. 예쁜 꽃이 보고 싶은 분이라면 누구든 편하게 감상하고 가세요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 리뷰 섹션 (Reviews Section) -->
+        <section id="reviews" class="py-20 px-5 bg-charcoal border-y border-gold/20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2">CLIENT REVIEWS</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">고객 리뷰</h2>
+                    <p class="text-stone-400 text-sm sm:text-base font-light">예쁜 꽃집의 가치를 경험하신 분들의 진심 어린 기록입니다.</p>
+                </div>
+
+                <!-- 방문자 리뷰 작성 폼 (브라우저 localStorage 저장) -->
+                <div class="max-w-2xl mx-auto mb-12">
+                    <p class="text-xs text-gold/80 mb-2 pl-2">데모: 내 브라우저에만 저장돼요</p>
+                    <form id="review-form" class="bg-cardDark rounded-3xl p-5 sm:p-6 border border-gold/30 shadow-xl space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="reviewer-name" required placeholder="작성자 이름"
+                                class="px-4 py-2.5 rounded-2xl bg-obsidian border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-gold transition-colors">
+                            <select id="review-flower"
+                                class="px-4 py-2.5 rounded-2xl bg-obsidian border border-stone-700 text-white text-sm focus:outline-none focus:border-gold transition-colors">
+                                <option value="데이지 구매">데이지 구매</option>
+                                <option value="수국 구매">수국 구매</option>
+                                <option value="은방울꽃 구매">은방울꽃 구매</option>
+                                <option value="매장 방문">매장 방문</option>
+                            </select>
+                            <select id="review-rating"
+                                class="px-4 py-2.5 rounded-2xl bg-obsidian border border-stone-700 text-gold text-sm focus:outline-none focus:border-gold transition-colors">
+                                <option value="5">★★★★★ (5점)</option>
+                                <option value="4">★★★★☆ (4점)</option>
+                                <option value="3">★★★☆☆ (3점)</option>
+                                <option value="2">★★☆☆☆ (2점)</option>
+                                <option value="1">★☆☆☆☆ (1점)</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="review-content" required placeholder="예쁜 꽃집을 경험한 소감을 남겨주세요."
+                                class="flex-1 px-4 py-2.5 rounded-2xl bg-obsidian border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-gold transition-colors">
+                            <button type="submit"
+                                class="px-6 py-2.5 rounded-2xl bg-gold text-obsidian font-bold text-sm hover:bg-goldLight transition-colors shrink-0">
+                                리뷰 등록
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- 리뷰 1 -->
+                    <article class="bg-cardDark rounded-3xl p-7 border border-gold/20 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4 text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                            <p class="text-stone-300 text-sm leading-relaxed mb-6 font-light">
+                                “가격을 보고 처음엔 망설였지만, 은방울꽃 실물을 마주한 순간 모든 의문이 사라졌습니다. 여태 본 어떤 꽃집보다 압도적인 컨디션과 우아한 포장이었어요.”
+                            </p>
+                        </div>
+                        <div class="border-t border-white/10 pt-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-white">김서연 님</p>
+                                <p class="text-xs text-gold/80">은방울꽃 구매</p>
+                            </div>
+                            <span class="text-xs text-stone-500">2026.11</span>
+                        </div>
+                    </article>
+
+                    <!-- 리뷰 2 -->
+                    <article class="bg-cardDark rounded-3xl p-7 border border-gold/20 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4 text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                            <p class="text-stone-300 text-sm leading-relaxed mb-6 font-light">
+                                “기념일 선물로 수국을 주문했습니다. 꽃잎 한 장 상한 곳 없이 풍성하고 색감이 정말 고급스러워서 받는 분이 너무 감동하셨습니다. 이름값을 제대로 하는 곳입니다.”
+                            </p>
+                        </div>
+                        <div class="border-t border-white/10 pt-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-white">박지훈 님</p>
+                                <p class="text-xs text-gold/80">수국 구매</p>
+                            </div>
+                            <span class="text-xs text-stone-500">2026.12</span>
+                        </div>
+                    </article>
+
+                    <!-- 리뷰 3 -->
+                    <article class="bg-cardDark rounded-3xl p-7 border border-gold/20 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4 text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                            <p class="text-stone-300 text-sm leading-relaxed mb-6 font-light">
+                                “정말 예쁜 꽃이 보고 싶어서 들렀다가 데이지 한 다발을 데려왔어요. 어두운 톤의 매장 인테리어 덕분에 꽃이 보석처럼 빛나던 순간이 잊히지 않네요.”
+                            </p>
+                        </div>
+                        <div class="border-t border-white/10 pt-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-white">이하은 님</p>
+                                <p class="text-xs text-gold/80">데이지 구매</p>
+                            </div>
+                            <span class="text-xs text-stone-500">2026.12</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 문의 섹션 (Contact Section) -->
+        <section id="contact" class="py-20 px-5 bg-obsidian">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2">RESERVATION & INQUIRY</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">문의하기</h2>
+                    <p class="text-stone-400 text-sm sm:text-base font-light">
+                        원하시는 꽃이나 방문 일정을 남겨주시면 정성껏 답변해 드립니다.
+                    </p>
+                </div>
+
+                <!-- 문의 폼 (외부 DB 없이 자체 인터랙티브 피드백 제공) -->
+                <form id="inquiry-form" class="bg-cardDark rounded-3xl p-6 sm:p-9 border border-gold/30 shadow-2xl space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-goldLight mb-1.5">성함</label>
+                            <input type="text" id="name" required placeholder="홍길동"
+                                class="w-full px-4 py-3 rounded-2xl bg-obsidian border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-gold transition-colors">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-goldLight mb-1.5">연락처</label>
+                            <input type="tel" id="phone" required placeholder="010-0000-0000"
+                                class="w-full px-4 py-3 rounded-2xl bg-obsidian border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-gold transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="flower-select" class="block text-sm font-medium text-goldLight mb-1.5">관심 있는 꽃</label>
+                        <select id="flower-select"
+                            class="w-full px-4 py-3 rounded-2xl bg-obsidian border border-stone-700 text-white text-sm focus:outline-none focus:border-gold transition-colors">
+                            <option value="선택 안 함 (단순 구경 및 상담)">단순 구경 및 일반 상담</option>
+                            <option value="데이지 (50,000원)">데이지 (50,000원)</option>
+                            <option value="수국 (72,000원)">수국 (72,000원)</option>
+                            <option value="은방울꽃 (260,000원)">은방울꽃 (260,000원)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-goldLight mb-1.5">문의 내용</label>
+                        <textarea id="message" rows="4" required placeholder="예: 이번 주 토요일 오후에 수국 한 다발 픽업하고 싶습니다."
+                            class="w-full px-4 py-3 rounded-2xl bg-obsidian border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 rounded-2xl bg-gold text-obsidian font-bold text-base shadow-lg shadow-gold/10 hover:bg-goldLight transition-all">
+                        문의 남기기
+                    </button>
+
+                    <!-- 전화 안내 -->
+                    <div class="pt-3 text-center border-t border-white/10">
+                        <p class="text-xs text-stone-400">
+                            빠른 전화 문의 : <a href="tel:02-1234-5678" class="font-semibold text-gold underline underline-offset-4">02-1234-5678</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-charcoal border-t border-gold/20 text-stone-400 pt-12 pb-32 px-5 text-center">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <p class="font-serif text-xl text-gold font-bold tracking-wider">예쁜 꽃집</p>
+            <p class="text-sm text-stone-300 font-serif">“예쁜만큼 비싸게 팝니다”</p>
+            <p class="text-xs text-stone-500 pt-4">
+                © 2026 예쁜 꽃집. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 하단 고정 장바구니 바 -->
+    <div id="cart-bar" class="fixed bottom-0 left-0 right-0 z-40 hidden bg-charcoal/95 backdrop-blur-md border-t border-gold/40 shadow-2xl px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+                <div id="cart-items-list" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-stone-200">
+                    <!-- 담은 메뉴 목록 동적 렌더링 -->
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-stone-400">합계 금액</span>
+                    <span id="cart-total-price" class="font-serif text-lg sm:text-xl font-bold text-gold">0원</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="clearCart()" class="px-3.5 py-2.5 rounded-xl border border-stone-700 text-stone-400 hover:text-white text-xs sm:text-sm transition-colors">
+                    비우기
+                </button>
+                <button onclick="placeDemoOrder()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-sm hover:bg-goldLight transition-colors shadow-lg shadow-gold/10">
+                    주문하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 알림 메시지 박스 (alert() 대체용 커스텀 모달/토스트) -->
+    <div id="toast-box" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[90%]">
+        <div class="bg-charcoal text-white px-5 py-4 rounded-2xl shadow-2xl border border-gold/50 flex items-center justify-between gap-3">
+            <p id="toast-message" class="text-sm leading-snug text-stone-100"></p>
+            <button onclick="closeToast()" class="text-gold hover:text-goldLight text-xs font-semibold shrink-0 px-2 py-1">닫기</button>
+        </div>
+    </div>
+
+    <!-- 상호작용 스크립트 -->
+    <script>
+        // 장바구니 상태 (메모리 내에서만 유지, 저장 안 함)
+        const cart = {};
+
+        // 장바구니에 메뉴 담기
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price: price, qty: 1 };
+            }
+            renderCart();
+            showToast(`'${name}' 항목을 담았습니다.`);
+        }
+
+        // 장바구니 비우기
+        function clearCart() {
+            for (const key in cart) {
+                delete cart[key];
+            }
+            renderCart();
+        }
+
+        // 장바구니 UI 업데이트
+        function renderCart() {
+            const cartBar = document.getElementById('cart-bar');
+            const itemsListEl = document.getElementById('cart-items-list');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                cartBar.classList.add('hidden');
+                return;
+            }
+
+            cartBar.classList.remove('hidden');
+            itemsListEl.innerHTML = '';
+            let total = 0;
+
+            entries.forEach(([name, item]) => {
+                total += item.price * item.qty;
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-obsidian border border-gold/30 text-xs text-goldLight';
+                badge.textContent = `${name} × ${item.qty}`;
+                itemsListEl.appendChild(badge);
+            });
+
+            totalPriceEl.textContent = `${total.toLocaleString()}원`;
+        }
+
+        // 주문하기 클릭 시 데모 안내 표시
+        function placeDemoOrder() {
+            showToast('데모: 실제 주문은 전화로 받아요');
+        }
+
+        // 모바일 내비게이션 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 커스텀 알림 토스트 함수
+        let toastTimeout;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toastBox.classList.remove('hidden');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                closeToast();
+            }, 4000);
+        }
+
+        function closeToast() {
+            document.getElementById('toast-box').classList.add('hidden');
+        }
+
+        // 메뉴 카드에서 '이 꽃으로 문의하기' 클릭 시 문의 섹션으로 이동 및 자동 선택
+        function selectFlower(flowerName) {
+            const selectEl = document.getElementById('flower-select');
+            selectEl.value = flowerName;
+            
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            
+            showToast(`'${flowerName}' 항목이 문의 폼에 선택되었습니다.`);
+        }
+
+        // 주소 복사 기능 (execCommand 사용으로 호환성 확보)
+        function copyAddress() {
+            const addressText = '서울특별시 꽃길구 화원로 123, 1층 예쁜 꽃집';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('가게 주소가 클립보드에 복사되었습니다.');
+            } catch (err) {
+                showToast('주소 복사에 실패했습니다. 직접 선택해 복사해주세요.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 문의 폼 제출 처리 (외부 저장소 없이 화면 내 접수 완료 안내)
+        const inquiryForm = document.getElementById('inquiry-form');
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const flower = document.getElementById('flower-select').value;
+            
+            showToast(`${name}님, [${flower}] 문의가 정상적으로 접수되었습니다. 곧 연락드리겠습니다.`);
+            inquiryForm.reset();
+        });
+
+        // 방문자 리뷰 브라우저 저장(localStorage) 및 렌더링 처리
+        const REVIEW_STORAGE_KEY = 'pretty_flower_shop_reviews_v1';
+        const reviewForm = document.getElementById('review-form');
+        const reviewsGrid = document.getElementById('reviews-grid');
+
+        function loadBrowserReviews() {
+            try {
+                const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBrowserReviews(reviews) {
+            try {
+                localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+            } catch (e) {
+                showToast('브라우저 저장 공간을 사용할 수 없습니다.');
+            }
+        }
+
+        function createReviewCardElement(review) {
+            const article = document.createElement('article');
+            article.className = 'user-review-card bg-cardDark rounded-3xl p-7 border border-gold/40 flex flex-col justify-between shadow-lg';
+
+            const topDiv = document.createElement('div');
+            const starsDiv = document.createElement('div');
+            starsDiv.className = 'flex items-center gap-1 text-gold mb-4 text-sm';
+            const ratingCount = Math.min(5, Math.max(1, Number(review.rating) || 5));
+            starsDiv.textContent = '★'.repeat(ratingCount) + '☆'.repeat(5 - ratingCount);
+
+            const contentP = document.createElement('p');
+            contentP.className = 'text-stone-300 text-sm leading-relaxed mb-6 font-light';
+            contentP.textContent = `“${review.content}”`;
+
+            topDiv.appendChild(starsDiv);
+            topDiv.appendChild(contentP);
+
+            const bottomDiv = document.createElement('div');
+            bottomDiv.className = 'border-t border-white/10 pt-4 flex items-center justify-between';
+
+            const authorDiv = document.createElement('div');
+            const nameP = document.createElement('p');
+            nameP.className = 'text-sm font-semibold text-white';
+            nameP.textContent = `${review.name} 님`;
+
+            const flowerP = document.createElement('p');
+            flowerP.className = 'text-xs text-gold/80';
+            flowerP.textContent = review.flower;
+
+            authorDiv.appendChild(nameP);
+            authorDiv.appendChild(flowerP);
+
+            const dateSpan = document.createElement('span');
+            dateSpan.className = 'text-xs text-stone-500';
+            dateSpan.textContent = review.date;
+
+            bottomDiv.appendChild(authorDiv);
+            bottomDiv.appendChild(dateSpan);
+
+            article.appendChild(topDiv);
+            article.appendChild(bottomDiv);
+            return article;
+        }
+
+        function renderBrowserReviews() {
+            // 기존에 렌더링된 사용자 리뷰 카드 제거 후 최신 순으로 앞에 추가
+            document.querySelectorAll('.user-review-card').forEach(el => el.remove());
+            const reviews = loadBrowserReviews();
+            reviews.slice().reverse().forEach(review => {
+                const card = createReviewCardElement(review);
+                reviewsGrid.prepend(card);
+            });
+        }
+
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reviewer-name').value.trim();
+            const flower = document.getElementById('review-flower').value;
+            const rating = document.getElementById('review-rating').value;
+            const content = document.getElementById('review-content').value.trim();
+
+            if (!name || !content) return;
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+            const reviews = loadBrowserReviews();
+            reviews.push({ name, flower, rating, content, date: dateStr });
+            saveBrowserReviews(reviews);
+            renderBrowserReviews();
+
+            reviewForm.reset();
+            showToast('소중한 리뷰가 현재 브라우저에 등록되었습니다.');
+        });
+
+        // 페이지 로드 시 저장된 브라우저 리뷰 표시
+        renderBrowserReviews();
+    </script>
+</body>
+</html>
